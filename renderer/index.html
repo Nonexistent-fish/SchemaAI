@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SchemaAI</title>
+    <link rel="stylesheet" href="/Home.css" />
+    <link rel="stylesheet" href="/app/app.css" />
+</head>
+<body>
+<div class="desktop-shell">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/Images/SCHEMAAI%20logo.png" class="brand-logo" alt="SchemaAI" />
+        </div>
+
+        <nav class="sidebar-nav" id="sidebar-nav">
+            <button class="nav-item active" data-page="overview">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
+                <span class="nav-label">概览</span>
+            </button>
+            <button class="nav-item" data-page="profile">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span class="nav-label">用户设置</span>
+            </button>
+            <button class="nav-item" data-page="timetable" id="nav-timetable">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>
+                <span class="nav-label">课程表</span>
+            </button>
+            <button class="nav-item" data-page="templates" id="nav-templates">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                <span class="nav-label">模板</span>
+            </button>
+            <button class="nav-item" data-page="ai">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                <span class="nav-label">设置</span>
+            </button>
+            <button class="nav-item" data-page="about">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span class="nav-label">关于</span>
+            </button>
+        </nav>
+    </aside>
+
+    <main class="main" id="main">
+        <header class="page-header">
+            <h1 id="page-title">概览</h1>
+            <span id="addin-status-light" class="status-light" title="Office 加载项状态"></span>
+        </header>
+
+        <div id="pages">
+            <!-- ================= 概览 ================= -->
+            <section class="page active" data-page="overview">
+                <div class="card">
+                    <div class="card-header-row">
+                        <h2 class="card-title">最近文件</h2>
+                        <button class="btn-secondary" data-action="open-documents-dir">打开目录</button>
+                    </div>
+                    <div id="recent-files" class="recent-list"></div>
+                </div>
+                <div class="card">
+                    <div class="card-header-row">
+                        <h2 class="card-title" id="overview-templates-title">最近打开的模板</h2>
+                        <button class="btn-secondary" data-action="goto-templates">全部模板</button>
+                    </div>
+                    <div id="overview-templates" class="template-grid"></div>
+                    <div id="overview-template-empty" class="tpl-empty-hint" style="display:none;"></div>
+                </div>
+            </section>
+
+            <!-- ================= 用户设置（职业） ================= -->
+            <section class="page" data-page="profile">
+                <div class="card">
+                    <div class="card-header-row">
+                        <h2 class="card-title">职业</h2>
+                    </div>
+                    <div id="profession-list" class="profession-list"></div>
+                </div>
+
+                <!-- 教师职业（保持原有布局） -->
+                <div id="teacher-profile">
+                    <div class="card">
+                        <h2 class="card-title">基本信息</h2>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="setting-teacher">教师姓名</label>
+                                <input type="text" id="setting-teacher" autocomplete="off" spellcheck="false" placeholder="教师姓名" />
+                            </div>
+                            <div class="input-group">
+                                <label for="setting-major">所授专业</label>
+                                <input type="text" id="setting-major" autocomplete="off" spellcheck="false" placeholder="专业名称" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">课程库</h2>
+                        <div class="chips" id="course-chips"></div>
+                        <div class="inline-add">
+                            <input type="text" id="new-course-input" placeholder="添加课程，回车" autocomplete="off" spellcheck="false" />
+                            <button class="btn-secondary" id="add-course-btn">添加</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">班级库</h2>
+                        <div class="chips" id="class-chips"></div>
+                        <div class="inline-add">
+                            <input type="text" id="new-class-input" placeholder="添加班级，回车" autocomplete="off" spellcheck="false" />
+                            <button class="btn-secondary" id="add-class-btn">添加</button>
+                        </div>
+                    </div>
+
+                    <div id="teacher-edit-actions" class="editor-actions" style="display:none;">
+                        <button class="btn-primary" data-action="save-profession">保存</button>
+                        <button class="btn-secondary" data-action="cancel-profession">取消</button>
+                    </div>
+                </div>
+
+                <!-- 自定义职业 -->
+                <div id="custom-profile"></div>
+            </section>
+
+            <!-- ================= 课程表 ================= -->
+            <section class="page" data-page="timetable">
+                <div class="card">
+                    <div class="timetable-toolbar">
+                        <button class="btn-secondary" id="clear-timetable-btn">清空</button>
+                    </div>
+                    <div class="timetable-stage" id="timetable-stage">
+                        <div id="timetable-container" class="timetable-scroll-wrapper"></div>
+                        <div id="timetable-delete-overlay" class="timetable-delete-overlay" aria-hidden="true">
+                            <div class="timetable-delete-fade"></div>
+                            <div class="timetable-delete-icon">
+                                <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" id="timetable-expected-card">
+                    <h2 class="card-title">班级人数</h2>
+                    <div class="expected-students-grid" id="expected-students-container-tt"></div>
+                </div>
+            </section>
+
+            <!-- ================= 模板 ================= -->
+            <section class="page" data-page="templates">
+                <div class="templates-toolbar">
+                    <button class="btn-primary" data-action="new-template">＋ 新建模板</button>
+                </div>
+                <div id="template-grid" class="template-grid"></div>
+            </section>
+
+            <!-- ================= 设置 ================= -->
+            <section class="page" data-page="ai">
+                <div class="settings-tabs" id="settings-tabs">
+                    <button type="button" class="settings-tab active" data-settings-tab="general">通用</button>
+                    <button type="button" class="settings-tab" data-settings-tab="model">模型</button>
+                </div>
+
+                <div id="settings-general">
+                    <div id="addin-alert"></div>
+                    <div class="card">
+                        <h2 class="card-title">启动</h2>
+                        <div class="input-group toggle-group">
+                            <label for="toggle-autostart">开机自启动</label>
+                            <label class="switch"><input type="checkbox" id="toggle-autostart" /><span class="slider round"></span></label>
+                        </div>
+                        <div class="input-group toggle-group">
+                            <label for="toggle-close-confirm">退出前确认</label>
+                            <label class="switch"><input type="checkbox" id="toggle-close-confirm" /><span class="slider round"></span></label>
+                        </div>
+                        <div class="input-group" style="margin-bottom:0;">
+                            <label for="setting-default-view">加载项启动页面</label>
+                            <select id="setting-default-view"></select>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">文件</h2>
+                        <div class="input-group toggle-group" style="margin-bottom:0; align-items:center;">
+                            <div>
+                                <label for="toggle-auto-convert" style="display:block; margin-bottom:2px;">自动转换旧格式</label>
+                                <span class="field-hint" style="margin:0;">导入或打开 .xls / .doc / .ppt 时自动另存为 .xlsx / .docx / .pptx</span>
+                            </div>
+                            <label class="switch"><input type="checkbox" id="toggle-auto-convert" /><span class="slider round"></span></label>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">保存位置</h2>
+                        <p class="field-hint">模板未单独设置保存位置时，生成的文件默认保存到这里。</p>
+                        <div class="open-row save-path-row">
+                            <input type="text" id="setting-save-path" placeholder="默认保存位置（留空：文档\SchemaAI 输出）" autocomplete="off" spellcheck="false" />
+                            <button class="btn-secondary" id="browse-path-btn">浏览</button>
+                            <button class="btn-secondary" id="open-save-path-btn">打开</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">Office 加载项</h2>
+                        <div class="toolbar" style="margin-top:4px;">
+                            <button class="btn-secondary" data-action="install-addin">重新安装</button>
+                            <button class="btn-secondary" data-action="clear-office-cache">清理缓存</button>
+                        </div>
+                    </div>
+
+                    <div class="card" id="legacy-card" style="display:none;">
+                        <h2 class="card-title">旧版注册</h2>
+                        <div id="legacy-list"></div>
+                    </div>
+                </div>
+
+                <div id="settings-model" style="display:none;">
+                    <div class="card">
+                        <h2 class="card-title">模型接口</h2>
+                        <div class="input-group">
+                            <label for="setting-model">模型标识</label>
+                            <input type="text" id="setting-model" autocomplete="off" spellcheck="false" placeholder="deepseek-v4-flash" />
+                        </div>
+                        <div class="input-group">
+                            <label for="setting-url">接口地址</label>
+                            <input type="text" id="setting-url" autocomplete="off" spellcheck="false" placeholder="https://api.deepseek.com/v1/chat/completions" />
+                        </div>
+                        <div class="input-group">
+                            <label for="setting-key">鉴权密钥</label>
+                            <div class="secret-input">
+                                <input type="password" id="setting-key" autocomplete="new-password" spellcheck="false" placeholder="sk-..." />
+                                <button type="button" class="secret-toggle" id="toggle-key">显示</button>
+                            </div>
+                        </div>
+                        <div class="test-row">
+                            <button class="btn-secondary" id="test-ai-btn">测试连通</button>
+                            <span id="ai-test-result" class="test-result"></span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">搜索接口</h2>
+                        <p class="field-hint">留空则使用内置图片搜索；可填写返回 JSON 的图片搜索接口，支持 {query}、{key} 占位符。</p>
+                        <div class="input-group">
+                            <label for="setting-search-url">接口地址</label>
+                            <input type="text" id="setting-search-url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com/images/search?q={query}" />
+                        </div>
+                        <div class="input-group" style="margin-bottom:0;">
+                            <label for="setting-search-key">接口密钥</label>
+                            <div class="secret-input">
+                                <input type="password" id="setting-search-key" autocomplete="new-password" spellcheck="false" placeholder="可留空" />
+                                <button type="button" class="secret-toggle" id="toggle-search-key">显示</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 关于 ================= -->
+            <section class="page" data-page="about">
+                <div class="about-hero">
+                    <img src="/Images/SCHEMAAI%20logo.png" class="about-logo-big" alt="SchemaAI" />
+                    <div class="about-version" id="about-version"></div>
+                </div>
+                <div class="card">
+                    <div class="key-value"><span class="kv-key">数据目录</span><span class="kv-value" id="about-data-dir">—</span></div>
+                    <div class="key-value"><span class="kv-key">日志目录</span><span class="kv-value" id="about-log-dir">—</span></div>
+                    <div class="key-value"><span class="kv-key">程序位置</span><span class="kv-value" id="about-exe">—</span></div>
+                    <div class="toolbar" style="margin-top:16px;">
+                        <button class="btn-secondary" data-action="create-shortcut">创建快捷方式</button>
+                        <button class="btn-secondary" data-action="open-data-dir">数据目录</button>
+                        <button class="btn-secondary" data-action="open-log-dir">日志目录</button>
+                        <button class="btn-secondary" data-action="open-github">代码仓库</button>
+                    </div>
+                </div>
+                <div class="card danger-card">
+                    <div class="toolbar">
+                        <button class="btn-danger" data-action="remove-integration">移除 Office 集成</button>
+                        <button class="btn-danger" data-action="quit-app">退出</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- 新建模板弹窗 -->
+<div id="template-modal" class="modal-overlay">
+    <div class="modal-content tpl-modal">
+        <h3 class="tpl-modal-title">新建模板</h3>
+        <p class="field-hint">选择 Word 或 Excel 文档，程序会在本地模板目录保存一份副本，之后编辑只修改该副本。</p>
+        <div class="input-group" style="margin-top:12px;">
+            <label for="template-name-input">模板名称</label>
+            <input type="text" id="template-name-input" placeholder="留空则自动使用文件名" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="tpl-file-row">
+            <input type="text" id="template-source-path" readonly placeholder="尚未选择文件" />
+            <button type="button" class="btn-secondary" id="template-pick-file">选择文件</button>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="template-cancel-btn">取消</button>
+            <button type="button" class="btn-primary" id="template-create-btn" disabled>创建</button>
+        </div>
+    </div>
+</div>
+
+<!-- 修改模板文件弹窗 -->
+<div id="template-file-modal" class="modal-overlay">
+    <div class="modal-content tpl-modal">
+        <h3 class="tpl-modal-title">编辑模板</h3>
+        <p class="field-hint" id="template-file-hint">可修改模板文件与生成文件的保存位置；保存位置留空时使用设置中的默认保存位置。</p>
+        <div class="input-group" style="margin-top:14px;">
+            <label for="template-file-path">模板文件位置</label>
+            <div class="tpl-file-row" style="margin-top:0;">
+                <input type="text" id="template-file-path" placeholder="输入或选择新的 Office 文件路径" autocomplete="off" spellcheck="false" />
+                <button type="button" class="btn-secondary" id="template-file-pick">选择文件</button>
+            </div>
+        </div>
+        <div class="input-group" style="margin-top:14px;">
+            <label for="template-save-path">生成文件保存位置</label>
+            <div class="tpl-file-row" style="margin-top:0;">
+                <input type="text" id="template-save-path" placeholder="留空使用默认保存位置" autocomplete="off" spellcheck="false" />
+                <button type="button" class="btn-secondary" id="template-save-pick">选择文件夹</button>
+            </div>
+            <p class="field-hint" id="template-default-save-hint" style="margin-top:8px;"></p>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="template-file-cancel">取消</button>
+            <button type="button" class="btn-primary" id="template-file-save" disabled>保存</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/app/app.js"></script>
+</body>
+</html>

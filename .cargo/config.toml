@@ -1,0 +1,27 @@
+# SchemaAI 桌面端构建约定
+#
+# 工具链选择：Rust GNU (MinGW) 目标 + Rust 自带 rust-lld 链接器。
+# 为什么不用 MSVC：本机没有管理员权限，无法安装 Visual Studio Build Tools。
+# 为什么不用 MinGW 的 ld：MSYS2 工具对中文路径（本仓库位于 D:\项目\...）支持有缺陷。
+#   - rust-lld 是原生 Rust 程序，正确处理 Unicode 路径；
+#   - 目标运行时库使用 toolchain 内置的 self-contained MinGW 库。
+# 但 GNU 目标配合 windows-* crates 时，rustc 需要 `dlltool` 生成 raw-dylib 导入库，
+# 而 MSYS2 的 dlltool 不支持中文路径 —— 因此构建目录固定到 ASCII 路径。
+#
+# 依赖：PATH 中需要 dlltool（MinGW-w64）与 rust-lld。
+# 推荐直接使用 tools/build.ps1；它会自动补齐 PATH 与 WebView2Loader.dll。
+
+[build]
+target-dir = "D:/tools/schemaai-build"
+
+[env]
+TMP = "D:/tools/tmp"
+TEMP = "D:/tools/tmp"
+
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes"]
+
+[net]
+# 国内网络下建议使用 rsproxy 稀疏索引（见 docs/BUILD.md）
+git-fetch-with-cli = true

@@ -1,0 +1,49 @@
+[package]
+name = "schemaai-desktop"
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.92"
+description = "SchemaAI 桌面端 —— 与 Office 加载项协同的教案 / 授课日志工作台"
+authors = ["SchemaAI"]
+license = "MIT"
+
+[[bin]]
+name = "SchemaAI"
+path = "src/main.rs"
+
+[dependencies]
+tao = "0.38"
+wry = "0.58"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+winreg = "0.55"
+native-tls = "0.2"
+base64 = "0.22"
+mime_guess = "2"
+percent-encoding = "2"
+rust-embed = "8"
+chrono = "0.4"
+sha2 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+rfd = { version = "0.15", default-features = false }
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_System_Com",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+# 保留 unwind：单个请求线程异常不会导致整个桌面端退出
+panic = "unwind"

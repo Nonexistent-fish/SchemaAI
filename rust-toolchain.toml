@@ -1,0 +1,7 @@
+[toolchain]
+# 使用 GNU (MinGW) 目标，但链接器是 Rust 自带的 rust-lld（见 .cargo/config.toml），
+# 因此无需安装 Visual Studio Build Tools，也无需管理员权限。
+# 版本固定在 1.95.0：wry 0.58 要求 >= 1.92，且该版本与自包含链接兼容。
+channel = "1.95.0-x86_64-pc-windows-gnu"
+profile = "default"
+components = ["rustfmt", "clippy"]
